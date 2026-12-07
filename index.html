@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexusAI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>NexusAI</h1>
+    <div id="session" hidden>
+      <span id="who"></span>
+      <button id="logout" class="ghost" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth" class="card">
+      <h2>Sign in</h2>
+      <form id="login-form" class="stack">
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+      </form>
+
+      <details>
+        <summary>Create a new workspace</summary>
+        <form id="register-form" class="stack">
+          <input name="tenant_name" placeholder="Company name" required minlength="2">
+          <input name="email" type="email" placeholder="Admin email" required>
+          <input name="password" type="password" placeholder="Password (8+ characters)" required minlength="8">
+          <button type="submit">Create workspace</button>
+        </form>
+      </details>
+      <p id="auth-msg" class="msg"></p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card">
+        <h2>1. Upload sales data (CSV)</h2>
+        <form id="upload-form" class="row">
+          <input type="file" name="file" accept=".csv" required>
+          <button type="submit">Upload</button>
+        </form>
+        <pre id="upload-out" class="out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>2. Analytics</h2>
+        <div class="row">
+          <button type="button" id="btn-summary">Summary</button>
+          <button type="button" id="btn-forecast">Revenue forecast</button>
+          <button type="button" id="btn-churn">Churn risk</button>
+        </div>
+        <pre id="analytics-out" class="out"></pre>
+      </section>
+
+      <section class="card">
+        <h2>3. Ask your data</h2>
+        <form id="query-form" class="row">
+          <input name="question" placeholder="e.g. Which region earned the most revenue this year?" required>
+          <button type="submit">Ask</button>
+        </form>
+        <pre id="query-sql" class="out"></pre>
+        <div id="query-table" class="table-wrap"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. Document chat</h2>
+        <form id="doc-upload-form" class="row">
+          <input type="file" name="file" accept=".pdf" required>
+          <button type="submit">Upload PDF</button>
+        </form>
+        <form id="ask-form" class="row">
+          <input name="question" placeholder="Ask a question about your documents" required minlength="3">
+          <button type="submit">Ask</button>
+        </form>
+        <pre id="doc-out" class="out"></pre>
+      </section>
+
+      <section class="card" id="admin-card" hidden>
+        <h2>5. Add a team member</h2>
+        <form id="user-form" class="row">
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Temporary password" required minlength="8">
+          <select name="role">
+            <option value="analyst">analyst</option>
+            <option value="viewer">viewer</option>
+            <option value="admin">admin</option>
+          </select>
+          <button type="submit">Create user</button>
+        </form>
+        <p id="user-msg" class="msg"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
