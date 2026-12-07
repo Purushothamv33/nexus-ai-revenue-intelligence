@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: nexus
+          POSTGRES_PASSWORD: nexus
+          POSTGRES_DB: nexus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexus -d nexus"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+psycopg://nexus:nexus@localhost:5432/nexus
+      READONLY_DB_PASSWORD: ci-readonly-password
+      READONLY_DATABASE_URL: postgresql+psycopg://nexus_readonly:ci-readonly-password@localhost:5432/nexus
+      JWT_SECRET: ci-only-jwt-secret-with-more-than-32-characters
+      NEXUS_INTEGRATION: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Set up database
+        run: python scripts/init_db.py
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Check the app starts
+        run: |
+          python -c "import app.main"
